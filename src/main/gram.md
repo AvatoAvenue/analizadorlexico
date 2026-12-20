@@ -48,7 +48,7 @@ miembroclase = declaracion | enums | funciones | estructuras | interfaces.
 /* funciones */
 
 ```
-public bool function sinretorno(int b, int c)
+public function sinretorno(int b, int c)
 {
     expresiones;
 }
@@ -104,8 +104,13 @@ interfaces = AGRUPACIONINTERFAZ ID bloquedeclaraciones.
 enum dias = {lunes, miercoles, jueves}
 ```
 
-enums = AGRUPACIONENUMERATOR ID OPERADORASIGNAMIENTO bloquevalores PUNTOCOMA.
+enums = AGRUPACIONENUMERATOR ID OPERADORASIGNAMIENTO bloquevalores PUNTOCOMA
 
+bloquevalores = CORCHETEABIERTO listabloques CORCHETECERRADO
+| LLAVEABIERTA valores LLAVECERRADA.
+valores = valor valoresopcional.
+valoresopcional = COMA valor valoresopcional | /* empty */.
+valor = LITERAL | NUMERICO | ID | bloqueoperaritmetics.
 
 /* declaraciones */
 
@@ -243,6 +248,7 @@ sino = SINO bloqueexpresiones.
 bloquecondiciones = PARENTESISABIERTO condiciones PARENTESISCERRADO.
 condiciones = condicion condicionopcional.
 condicionopcional = (OPERADORCONLOGICO condicionopcional)?.
+condicion = valor OPERADORRELACIONAL valor.
 
 /* While */
 
@@ -327,4 +333,3 @@ scani();
 ```
 
 escaneos = ESCANEAR PARENTESISABIERTO PARENTESISCERRADO puntocoma.
-
